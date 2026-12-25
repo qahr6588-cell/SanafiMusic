@@ -1,0 +1,23 @@
+طريقة بناء APK لتطبيق سنافي ميوزك
+=================================
+
+Android Studio:
+1) افتح مجلد SanafiMusic في Android Studio.
+2) انتظر انتهاء Gradle Sync.
+3) ثبّت Android SDK Platform 35 وأدوات البناء إذا طلب Android Studio ذلك.
+4) اختر Build ثم Build Bundle(s) / APK(s) ثم Build APK(s).
+5) مسار الملف الناتج:
+   app/build/outputs/apk/debug/app-debug.apk
+
+GitHub Actions:
+1) ارفع محتويات مجلد SanafiMusic إلى جذر مستودع GitHub.
+2) افتح تبويب Actions.
+3) شغّل مهمة Build Sanafi Music APK.
+4) بعد نجاحها نزّل SanafiMusic-debug-apk من Artifacts.
+
+الإصدار 1.1:
+- تحسين التعامل مع فتح الفيديو وتحديث قائمة التشغيل.
+- إعداد Java/Kotlin 17 صراحةً.
+- تحديث سير عمل GitHub لتثبيت Android SDK وبناء APK.
+
+تنبيه: التشغيل في الخلفية بعد إغلاق التطبيق غير مدعوم في هذا الإصدار.
