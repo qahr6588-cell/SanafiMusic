@@ -1,0 +1,28 @@
+name: Extract SanafiMusic Project
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'SanafiMusic-fixed-project.zip'
+      - '.github/workflows/import-project.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project files
+        run: |
+          unzip -o SanafiMusic-fixed-project.zip -d /tmp/sanafi
+          cp -a /tmp/sanafi/SanafiMusic/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract SanafiMusic project"
+          git push
